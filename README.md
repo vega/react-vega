@@ -30,11 +30,11 @@ Vega embed options are passed directly via the `options` prop, they are no longe
 
 ## Using `vega-embed` v8
 
-`react-vega` needs no code changes, but `vega-embed` v8 has breaking changes that affect `options` you pass through:
+`react-vega` supports `vega-embed` v8, but v8 changes how some `options` behave:
 
-- `defaultStyle` only accepts a boolean. A CSS string is no longer supported; set `defaultStyle: false` and load your own stylesheet instead.
-- Default styles are installed with adopted stylesheets instead of a `<style id="vega-embed-style">` element.
-- `finalize()` also removes the actions menu. `react-vega` calls it when the view is re-embedded or unmounted.
+- `defaultStyle` must be `true` or `false`. It no longer accepts a CSS string. To use your own styles, set `defaultStyle: false` and add your stylesheet to the page.
+- The default styles are no longer added as a `<style id="vega-embed-style">` element. `vega-embed` adds them with adopted stylesheets instead.
+- `finalize()` now also removes the actions menu. `react-vega` calls `finalize()` whenever it re-embeds or unmounts a view.
 
 ## Quick start
 
