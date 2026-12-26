@@ -30,7 +30,7 @@ Vega embed options are passed directly via the `options` prop, they are no longe
 
 ## Using `vega-embed` v8
 
-`react-vega` supports `vega-embed` v8, but v8 changes how some `options` behave:
+`react-vega` supports both `vega-embed` v7 and v8. If you upgrade `vega-embed` from v7 to v8, some `options` behave differently:
 
 - `defaultStyle` must be `true` or `false`. It no longer accepts a CSS string. To use your own styles, set `defaultStyle: false` and add your stylesheet to the page.
 - The default styles are no longer added as a `<style id="vega-embed-style">` element. `vega-embed` adds them with adopted stylesheets instead.
