@@ -6,15 +6,24 @@
     "name": "Vega",
     "url": "https://vega.github.io"
   },
-  "version": "8.0.0",
+  "version": "8.1.0",
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "dist/react-vega.js",
   "module": "dist/react-vega.js",
   "types": "dist/react-vega.d.ts",
   "exports": {
-    ".": "./dist/react-vega.js"
+    ".": {
+      "types": "./dist/react-vega.d.ts",
+      "default": "./dist/react-vega.js"
+    }
   },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
     "dev": "ladle serve",
     "build": "del dist && tsc -b && vite build",
