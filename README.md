@@ -16,15 +16,25 @@ If you only need to use Vega (not Vega-Lite), you can install `vega`.
 npm i react-vega vega-embed vega
 ```
 
-## Migrating to v8
+`react-vega` works with `vega-embed` v7 and v8.
 
-In v8, the `data` prop was removed. Additionally, you can no longer update data by changing `spec.data` without the view being re-embedded. Instead use the [View API](https://vega.github.io/vega/docs/api/view) to update data. See the [Dynamic data](#1-dynamic-data) recipe for an example.
+## Migrating to react-vega v8
+
+In react-vega v8, the `data` prop was removed. Additionally, you can no longer update data by changing `spec.data` without the view being re-embedded. Instead use the [View API](https://vega.github.io/vega/docs/api/view) to update data. See the [Dynamic data](#1-dynamic-data) recipe for an example.
 
 The `height` and `width` props were removed. Additionally, you can no longer resize the view by changing `spec.width` or `spec.height` without the view being re-embedded. Instead use the [View API](https://vega.github.io/vega/docs/api/view) to resize the view. See the [Programmatically changing width & height](#2-programmatically-changing-width--height) recipe for an example.
 
 The `signalListeners` prop was removed. Instead use the [View API](https://vega.github.io/vega/docs/api/view) to subscribe to signal events. See the [Subscribe to signal events](#3-subscribe-to-signal-events) recipe for an example.
 
 Vega embed options are passed directly via the `options` prop, they are no longer flattened props on the `VegaEmbed` component.
+
+## Using `vega-embed` v8
+
+`react-vega` supports both `vega-embed` v7 and v8. If you upgrade `vega-embed` from v7 to v8, some `options` behave differently:
+
+- `defaultStyle` must be `true` or `false`. It no longer accepts a CSS string. To use your own styles, set `defaultStyle: false` and add your stylesheet to the page.
+- The default styles are no longer added as a `<style id="vega-embed-style">` element. `vega-embed` adds them with adopted stylesheets instead.
+- `finalize()` now also removes the actions menu. `react-vega` calls `finalize()` whenever it re-embeds or unmounts a view.
 
 ## Quick start
 
