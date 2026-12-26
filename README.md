@@ -16,6 +16,16 @@ If you only need to use Vega (not Vega-Lite), you can install `vega`.
 npm i react-vega vega-embed vega
 ```
 
+`react-vega` works with `vega-embed` v7 and v8.
+
+### Upgrading to `vega-embed` v8
+
+`react-vega` needs no code changes, but `vega-embed` v8 has breaking changes that affect `options` you pass through:
+
+- `defaultStyle` only accepts a boolean. A CSS string is no longer supported; set `defaultStyle: false` and load your own stylesheet instead.
+- Default styles are installed with adopted stylesheets instead of a `<style id="vega-embed-style">` element.
+- `finalize()` also removes the actions menu. `react-vega` calls it when the view is re-embedded or unmounted.
+
 ## Migrating to v8
 
 In v8, the `data` prop was removed. Additionally, you can no longer update data by changing `spec.data` without the view being re-embedded. Instead use the [View API](https://vega.github.io/vega/docs/api/view) to update data. See the [Dynamic data](#1-dynamic-data) recipe for an example.
