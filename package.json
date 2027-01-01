@@ -65,7 +65,7 @@
     "typescript-eslint": "^8.43.0",
     "vega": "^6.4.5",
     "vega-embed": "^8.0.1",
-    "vite": "^7.1.5",
+    "vite": "^8.4.6",
     "vite-plugin-dts": "^4.5.4",
     "vitest": "^4.1.8",
     "vitest-browser-react": "^1.0.1"
