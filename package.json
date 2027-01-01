@@ -61,7 +61,7 @@
     "react-dom": "^18.3.1",
     "release-it": "^21.0.1",
     "ts-node": "^10.9.2",
-    "typescript": "~5.9.2",
+    "typescript": "~7.1.2",
     "typescript-eslint": "^8.43.0",
     "vega": "^6.4.5",
     "vega-embed": "^8.0.1",
